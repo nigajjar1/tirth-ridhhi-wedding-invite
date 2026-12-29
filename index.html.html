@@ -1,0 +1,1667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9e9e2">
+
+  <title>Golden Lantern Affair | Wedding Invitation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #242019;
+      --deep: #18251f;
+      --green: #263b30;
+      --gold: #b58b45;
+      --gold-light: #e6cf9c;
+      --cream: #f8f2e7;
+      --paper: #fffaf1;
+      --muted: #786e5d;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --script: "Great Vibes", cursive;
+      --sans: "Montserrat", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 20px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body.video-active {
+      overflow: hidden;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 90px 22px;
+    }
+
+    .container {
+      width: min(1080px, 100%);
+      margin: auto;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font: 500 clamp(38px, 6vw, 58px)/1.05 var(--serif);
+      margin: 0 0 14px;
+      color: var(--deep);
+    }
+
+    .lead {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font: italic 19px/1.6 var(--serif);
+    }
+
+    .divider {
+      color: var(--gold);
+      letter-spacing: .5em;
+      margin: 24px 0 30px;
+    }
+
+    /* =================================
+       OPENING COVER VIDEO
+    ================================= */
+
+    #videoCover {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      background: #f9e9e2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      overflow: hidden;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #videoCover.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #coverVideo {
+      display: block;
+      width: 100%;
+      max-width: 585px;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      background: #f9e9e2;
+    }
+
+    .cover-click-text {
+      position: absolute;
+      bottom: 35px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+      pointer-events: none;
+      animation: coverPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes coverPulse {
+      0%, 100% {
+        opacity: .65;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* =================================
+       HERO / WEDDING INVITATION COVER
+    ================================= */
+
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      position: relative;
+      display: none;
+      justify-content: center;
+      align-items: stretch;
+      overflow: hidden;
+      isolation: isolate;
+      color: #754b32;
+    }
+
+    .hero.visible {
+      display: flex;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 585px;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -2;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: rgba(255, 239, 222, .22);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(#d7b76c 2px, transparent 3px),
+        radial-gradient(#e6c7c1 4px, transparent 5px);
+      background-size: 170px 190px, 230px 240px;
+      animation: floatingParticles 18s linear infinite;
+    }
+
+    @keyframes floatingParticles {
+      from {
+        background-position: 0 0, 50px 80px;
+      }
+
+      to {
+        background-position: 170px 190px, 280px 320px;
+      }
+    }
+
+    .hero-content {
+      width: min(100%, 585px);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: clamp(45px, 7vh, 75px) 22px 100px;
+    }
+
+    .hero .eyebrow {
+      color: #85664e;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      line-height: 1.8;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 7vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #bd8737;
+      margin: 25px 0 5px;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, .5);
+    }
+
+    .hero .amp {
+      font: 30px var(--serif);
+      color: #704b38;
+      margin: 8px;
+    }
+
+    .hero-date {
+      font-size: 16px;
+      color: #79583e;
+      letter-spacing: .15em;
+      margin-top: 18px; font-weight: 800;
+    }
+
+    .hero .ornament {
+      color: #bd8737;
+      margin: 18px 0;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      z-index: 3;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #4e3025;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-align: center;
+      white-space: nowrap;
+      animation: scrollBounce 1.8s infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% {
+        transform: translate(-50%, 0);
+      }
+
+      50% {
+        transform: translate(-50%, 8px);
+      }
+    }
+
+    /* =================================
+       WELCOME
+    ================================= */
+
+    #welcome {
+      background: var(--cream);
+    }
+
+    /* =================================
+       HAPPY COUPLE
+    ================================= */
+
+    .couple-section {
+      position: relative;
+      isolation: isolate;
+      background:
+        linear-gradient(rgba(20, 31, 24, .82), rgba(20, 31, 24, .87)),
+        url("https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=2000&q=90") center/cover fixed;
+    }
+
+    .couple-section h2 {
+      color: #f9e7bd;
+    }
+
+    .couple-section .section-kicker,
+    .couple-section .divider {
+      color: var(--gold-light);
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      margin-top: 48px;
+    }
+
+    .person {
+      background: rgba(255, 250, 241, .97);
+      padding: 16px 16px 28px;
+      border: 1px solid #d5b777;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .30);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .person:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, .42);
+    }
+
+    .person img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid #d5b777;
+    }
+
+    .person .role {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      margin: 22px 0 4px;
+    }
+
+    .person h3 {
+      font: 500 38px var(--serif);
+      margin: 0;
+      color: var(--deep);
+    }
+
+    .person p {
+      margin: 7px auto 0;
+      max-width: 320px;
+      color: var(--muted);
+      font: italic 17px var(--serif);
+    }
+
+    /* =================================
+       QUOTE
+    ================================= */
+
+    .quote {
+      background: var(--deep);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 62px 20px;
+      font: italic clamp(25px, 4vw, 36px) var(--serif);
+    }
+
+    /* =================================
+       COUNTDOWN
+    ================================= */
+
+    .date-section {
+      background: linear-gradient(135deg, #20342a, #101b16);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .date-section h2 {
+      color: var(--gold-light);
+    }
+
+    .date-section .section-kicker {
+      color: var(--gold-light);
+    }
+
+    .date-display {
+      font: 500 25px var(--serif);
+      letter-spacing: .12em;
+      color: #fff4d9;
+      margin: 25px 0;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .timebox {
+      border: 1px solid rgba(230, 207, 156, .4);
+      min-width: 100px;
+      padding: 18px 12px;
+    }
+
+    .timebox strong {
+      display: block;
+      font: 500 36px var(--serif);
+      color: var(--gold-light);
+    }
+
+    .timebox span {
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #ddd1b9;
+    }
+
+    /* =================================
+       PHOTO GALLERY
+    ================================= */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 42px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #e6dcc8;
+      transition: transform .3s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.025);
+    }
+
+    /* =================================
+       WEDDING FUNCTIONS TIMELINE
+    ================================= */
+
+    .events {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 15%, #fffaf6, transparent 30%),
+        #fcf5f3;
+      padding: 100px 20px 120px;
+    }
+
+    .events .container {
+      max-width: 1000px;
+    }
+
+    .events .section-kicker {
+      color: #ad843c;
+      letter-spacing: .25em;
+    }
+
+    .events h2 {
+      color: #805d43;
+    }
+
+    .events .lead {
+      color: #9b8174;
+    }
+
+    .event-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 75px auto 0;
+    }
+
+    .event-timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: #eadfc9;
+    }
+
+    .event-timeline::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: var(--timeline-progress, 0%);
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, #e5c77f, #b58b45);
+      box-shadow: 0 0 9px rgba(181, 139, 69, .4);
+      pointer-events: none;
+      transition: height .1s linear;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 50px 1fr;
+      align-items: center;
+      min-height: 300px;
+      position: relative;
+      margin-bottom: 25px;
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .timeline-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 25px;
+    }
+
+    .timeline-visual img {
+      width: 100%;
+      max-width: 250px;
+      height: 270px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 12px 12px rgba(100, 65, 40, .10));
+      transition: transform .5s ease;
+    }
+
+    .timeline-item:hover .timeline-visual img {
+      transform: translateY(-8px) scale(1.04);
+    }
+
+    .timeline-marker {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #c59a4c;
+      border: 4px solid #fcf5f3;
+      box-shadow: 0 0 0 1px #c59a4c;
+      justify-self: center;
+      z-index: 2;
+    }
+
+    .timeline-info {
+      padding: 20px 35px;
+      text-align: left;
+    }
+
+    .timeline-info h3 {
+      font: 500 38px/1.2 var(--script);
+      color: #c09345;
+      margin: 0 0 16px;
+    }
+
+    .event-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #927c6e;
+      font-size: 12px;
+      margin: 10px 0;
+      letter-spacing: .02em;
+    }
+
+    .event-detail .detail-icon {
+      color: #c39a50;
+      width: 17px;
+      text-align: center;
+    }
+
+    .left-image .timeline-visual {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .left-image .timeline-marker {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .left-image .timeline-info {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .right-image .timeline-visual {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .right-image .timeline-marker {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .right-image .timeline-info {
+      grid-column: 1;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    .right-image .event-detail {
+      justify-content: flex-end;
+    }
+
+    /* =================================
+       FAMILY
+    ================================= */
+
+    .family-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 38px;
+    }
+
+    .family {
+      padding: 28px;
+      background: var(--paper);
+      border: 1px solid #e7dcc8;
+      text-align: center;
+    }
+
+    .family h3 {
+      font: 500 30px var(--serif);
+      margin: 0 0 8px;
+      color: var(--deep);
+    }
+
+    .family p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* =================================
+       FOOTER
+    ================================= */
+
+    footer {
+      background: #101914;
+      color: #d8c8a6;
+      text-align: center;
+      padding: 42px 20px;
+    }
+
+    footer .names {
+      font: 44px var(--script);
+      color: var(--gold-light);
+    }
+
+    footer small {
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: 9px;
+    }
+
+    /* =================================
+       MUSIC CONTROL BUTTON
+    ================================= */
+
+    .music-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100000;
+      width: 45px;
+      height: 45px;
+      border: 1px solid #c5a45d;
+      border-radius: 50%;
+      background: rgba(255, 250, 240, 0.92);
+      color: #9b7936;
+      font-size: 25px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .music-toggle:hover {
+      background: #c5a45d;
+      color: white;
+      transform: scale(1.08);
+    }
+
+    .music-toggle.show {
+      display: flex;
+    }
+
+    /* =================================
+       RESPONSIVE DESIGN
+    ================================= */
+
+    @media (max-width: 585px) {
+      #coverVideo,
+      .hero-video {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .music-toggle {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      section {
+        padding: 68px 18px;
+      }
+
+      .couple-section {
+        background-attachment: scroll;
+      }
+
+      .couple-grid,
+      .family-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .person img {
+        height: 330px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid img {
+        height: 180px;
+      }
+
+      .events {
+        padding: 70px 15px 85px;
+      }
+
+      .event-timeline {
+        margin-top: 45px;
+      }
+
+      .event-timeline::before,
+      .event-timeline::after {
+        left: 18px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 37px 1fr;
+        min-height: auto;
+        margin-bottom: 55px;
+        row-gap: 5px;
+      }
+
+      .timeline-marker {
+        grid-column: 1 !important;
+        grid-row: 1 / span 2 !important;
+        align-self: center;
+        justify-self: start;
+        width: 15px;
+        height: 15px;
+      }
+
+      .timeline-visual,
+      .left-image .timeline-visual,
+      .right-image .timeline-visual {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        justify-content: flex-start;
+        padding: 0 10px;
+      }
+
+      .timeline-visual img {
+        height: 190px;
+        max-width: 190px;
+      }
+
+      .timeline-info,
+      .left-image .timeline-info,
+      .right-image .timeline-info {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        text-align: left !important;
+        padding: 8px 12px 10px;
+      }
+
+      .timeline-info h3 {
+        font-size: 34px;
+        margin-bottom: 10px;
+      }
+
+      .event-detail,
+      .right-image .event-detail {
+        justify-content: flex-start !important;
+        font-size: 11px;
+        margin: 8px 0;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .timebox {
+        min-width: 72px;
+        padding: 13px 8px;
+      }
+
+      .timebox strong {
+        font-size: 29px;
+      }
+
+      .hero-content {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .hero h1 {
+        font-size: 33px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .timeline-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="video-active">
+
+  <!-- =================================
+       OPENING VIDEO COVER
+  ================================= -->
+
+  <div id="videoCover" aria-label="Tap to play wedding invitation video">
+
+    <video
+      id="coverVideo"
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      poster="images/wedding-cover-art.jpg"
+    >
+      <source src="images/cover-video.mp4" type="video/mp4">
+      Your browser does not support HTML video.
+    </video>
+
+    <div class="cover-click-text">
+      ✦ Tap to play video · Tap again to enter ✦
+    </div>
+
+  </div>
+
+  <!-- =================================
+       HERO / WEDDING INVITATION COVER
+  ================================= -->
+
+  <header class="hero" id="home">
+
+    <video
+      class="hero-video"
+      id="heroVideo"
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source src="images/hero-video1.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        WE ARE HONORED TO WELCOME YOU TO
+        <br>
+        THE WEDDING CEREMONY OF...
+      </div>
+
+      <div class="ornament">✦ ❀ ✦</div>
+
+      <h1 id="heroBrideGroom">Tirth Gajjar</h1>
+
+      <div class="amp">&</div>
+
+      <h1 id="heroBrideName">Ridhhi Gajjar</h1>
+
+      <div class="hero-date" id="heroDate">
+        24 January 2027 · 9:00 AM
+      </div>
+
+      <div class="ornament">
+        ───── ❦ ✿ ❦ ─────
+      </div>
+
+    </div>
+
+    <a class="scroll-cue" href="#welcome">
+      SCROLL
+      <br>
+      <span style="font-size:24px">⌄</span>
+    </a>
+
+  </header>
+
+  <!-- =================================
+       WELCOME
+  ================================= -->
+
+  <section id="welcome">
+    <div class="container center">
+
+      <div class="section-kicker">A celebration of love</div>
+
+      <h2>Two Hearts, One Journey</h2>
+
+      <div class="divider">❦ ✦ ❦</div>
+
+      <p class="lead">
+        With immense joy and gratitude, we invite you to join us
+        as we begin a beautiful new chapter. Your presence and
+        blessings will make our day unforgettable.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- =================================
+       COUPLE
+  ================================= -->
+
+  <section id="couple" class="couple-section">
+
+    <div class="container center">
+
+      <div class="section-kicker">The beloved</div>
+
+      <h2>Meet the Happy Couple</h2>
+
+      <div class="divider">❦ ✦ ❦</div>
+
+      <div class="couple-grid">
+
+        <article class="person">
+
+          <img id="groomPhoto" src="images/t3.png" alt="Groom portrait">
+
+          <div class="role">The Groom</div>
+
+          <h3 id="groomName">Tirth Gajjar</h3>
+
+          <p id="groomParents">
+            Son of Mr. Saumil & Mrs. Falguni Gajjar
+          </p>
+
+        </article>
+
+        <article class="person">
+
+          <img id="bridePhoto" src="images/bride.jpg" alt="Bride portrait">
+
+          <div class="role">The Bride</div>
+
+          <h3 id="brideName">Ridhhi Gajjar</h3>
+
+          <p id="brideParents">
+            Daughter of Mr. Kunal & Mrs. Rina Shah
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================================
+       QUOTE
+  ================================= -->
+
+  <div class="quote">
+    “Two souls, one heart, one beautiful journey together.”
+  </div>
+
+  <!-- =================================
+       COUNTDOWN
+  ================================= -->
+
+  <section class="date-section" id="date">
+
+    <div class="container center">
+
+      <div class="section-kicker">Mark your calendar</div>
+
+      <h2>Save The Date</h2>
+
+      <div class="divider">✦ ❦ ✦</div>
+
+      <div class="date-display" id="countdownDate">
+        24 JANUARY 2027
+      </div>
+
+      <div class="countdown">
+
+        <div class="timebox">
+          <strong id="days">00</strong>
+          <span>Days</span>
+        </div>
+
+        <div class="timebox">
+          <strong id="hours">00</strong>
+          <span>Hours</span>
+        </div>
+
+        <div class="timebox">
+          <strong id="minutes">00</strong>
+          <span>Minutes</span>
+        </div>
+
+        <div class="timebox">
+          <strong id="seconds">00</strong>
+          <span>Seconds</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================================
+       GALLERY
+  ================================= -->
+
+  <section id="gallery">
+
+    <div class="container center">
+
+      <div class="section-kicker">Captured moments</div>
+
+      <h2>Our Photo Album</h2>
+
+      <div class="divider">❦ ✦ ❦</div>
+
+      <p class="lead">
+        A few favourite moments from our journey.
+      </p>
+
+      <div class="gallery-grid">
+
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
+          alt="Wedding moment" loading="lazy">
+
+        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85"
+          alt="Couple moment" loading="lazy">
+
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85"
+          alt="Wedding celebration" loading="lazy">
+
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85"
+          alt="Wedding table" loading="lazy">
+
+        <img src="https://images.unsplash.com/photo-1507504031003-b417219a0bc?auto=format&fit=crop&w=800&q=85"
+          alt="Wedding flowers" loading="lazy">
+
+        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=85"
+          alt="Celebration" loading="lazy">
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================================
+       WEDDING FUNCTIONS
+  ================================= -->
+
+  <section class="events" id="events">
+
+    <div class="container center">
+
+      <div class="section-kicker">THE CELEBRATIONS</div>
+
+      <h2>Wedding Functions</h2>
+
+      <div class="divider">❦ ✦ ❦</div>
+
+      <p class="lead">
+        Eight beautiful celebrations, one unforgettable journey.
+        Join us as we celebrate love, laughter and togetherness.
+      </p>
+
+      <div class="event-timeline" id="eventGrid"></div>
+
+    </div>
+
+  </section>
+
+  <!-- =================================
+       FAMILIES
+  ================================= -->
+
+  <section id="families">
+
+    <div class="container center">
+
+      <div class="section-kicker">With blessings from</div>
+
+      <h2>Our Families</h2>
+
+      <div class="divider">❦ ✦ ❦</div>
+
+      <div class="family-grid">
+
+        <div class="family">
+          <h3 id="familyGroom">Tirth Gajjar</h3>
+          <p id="familyGroomParents">
+            Son of Mr. Saumil & Mrs. Falguni Gajjar
+          </p>
+        </div>
+
+        <div class="family">
+          <h3 id="familyBride">Ridhhi Gajjar</h3>
+          <p id="familyBrideParents">
+            Daughter of Mr. Kunal & Mrs. Rina Shah
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================================
+       FOOTER
+  ================================= -->
+
+  <footer>
+
+    <div class="names" id="footerNames">
+      Tirth & Ridhhi
+    </div>
+
+    <div class="ornament">✦ ❦ ✦</div>
+
+    <small>
+      Thank you for being part of our celebration
+    </small>
+
+  </footer>
+
+  <!-- =================================
+       BACKGROUND MUSIC
+       Keep these elements before script
+  ================================= -->
+
+  <audio id="backgroundMusic" loop preload="auto">
+    <source src="images/Wedding_Mashup_Instrumental.mp3" type="audio/mpeg">
+  </audio>
+
+  <button
+    id="musicToggle"
+    class="music-toggle"
+    type="button"
+    aria-label="Mute music"
+    aria-pressed="true"
+  >
+    <span id="musicIcon">♫</span>
+  </button>
+
+  <!-- =================================
+       JAVASCRIPT
+  ================================= -->
+
+  <script>
+
+    // ===========================================
+    // GET HTML ELEMENTS
+    // ===========================================
+
+    const videoCover = document.getElementById("videoCover");
+    const coverVideo = document.getElementById("coverVideo");
+    const heroVideo = document.getElementById("heroVideo");
+    const heroSection = document.querySelector(".hero");
+
+    const backgroundMusic = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicIcon = document.getElementById("musicIcon");
+
+    let coverVideoStarted = false;
+    let invitationOpened = false;
+    let isMusicPlaying = false;
+
+    // ===========================================
+    // INITIAL VIDEO SETTINGS
+    // ===========================================
+
+    // Cover video remains stopped on page load.
+    coverVideo.pause();
+    coverVideo.currentTime = 0;
+    coverVideo.muted = false;
+
+    // Hero video remains stopped until invitation opens.
+    heroVideo.pause();
+    heroVideo.muted = true;
+    heroVideo.loop = true;
+    heroVideo.playsInline = true;
+
+    // Music initial settings.
+    backgroundMusic.volume = 0.5;
+
+    // ===========================================
+    // OPEN INVITATION
+    // ===========================================
+
+    async function openInvitation() {
+
+      if (invitationOpened) return;
+
+      invitationOpened = true;
+
+      // Stop opening video.
+      coverVideo.pause();
+      coverVideo.currentTime = 0;
+
+      // Reveal hero section.
+      heroSection.classList.add("visible");
+
+      // Enable page scrolling.
+      document.body.classList.remove("video-active");
+
+      // Fade out opening cover.
+      videoCover.classList.add("hide");
+
+      // Start background music immediately during
+      // the user's second tap to respect autoplay rules.
+      backgroundMusic.play()
+        .then(() => {
+          isMusicPlaying = true;
+          musicToggle.classList.add("show");
+          updateMusicButton();
+        })
+        .catch(error => {
+          console.warn("Background music could not autoplay:", error);
+
+          // Still show the button so the visitor can start music.
+          musicToggle.classList.add("show");
+          isMusicPlaying = false;
+          updateMusicButton();
+        });
+
+      // Wait for cover fade-out.
+      setTimeout(async function () {
+
+        videoCover.style.display = "none";
+
+        // Start hero video.
+        heroVideo.currentTime = 0;
+        heroVideo.muted = true;
+        heroVideo.loop = true;
+
+        try {
+          await heroVideo.play();
+        } catch (error) {
+          console.error("Hero video playback failed:", error);
+        }
+
+      }, 1000);
+
+    }
+
+    // ===========================================
+    // COVER VIDEO - FIRST TAP AND SECOND TAP
+    // ===========================================
+
+    videoCover.addEventListener("click", async function () {
+
+      if (invitationOpened) return;
+
+      // FIRST TAP: Play opening video with sound.
+      if (!coverVideoStarted) {
+
+        coverVideoStarted = true;
+        coverVideo.muted = false;
+
+        try {
+          await coverVideo.play();
+        } catch (error) {
+          coverVideoStarted = false;
+
+          console.error("Cover video playback failed:", error);
+        }
+
+        return;
+      }
+
+      // SECOND TAP: Open wedding invitation.
+      openInvitation();
+
+    });
+
+    // ===========================================
+    // BACKGROUND MUSIC MUTE / UNMUTE
+    // ===========================================
+
+    function updateMusicButton() {
+
+      if (isMusicPlaying) {
+        musicIcon.textContent = "♫";
+        musicToggle.setAttribute("aria-label", "Mute music");
+        musicToggle.setAttribute("aria-pressed", "true");
+      } else {
+        musicIcon.textContent = "♪";
+        musicToggle.setAttribute("aria-label", "Unmute music");
+        musicToggle.setAttribute("aria-pressed", "false");
+      }
+
+    }
+
+    musicToggle.addEventListener("click", async function (event) {
+
+      event.stopPropagation();
+
+      if (isMusicPlaying) {
+
+        backgroundMusic.pause();
+        isMusicPlaying = false;
+        updateMusicButton();
+
+      } else {
+
+        try {
+          await backgroundMusic.play();
+
+          isMusicPlaying = true;
+          updateMusicButton();
+
+        } catch (error) {
+          console.warn("Music playback failed:", error);
+        }
+
+      }
+
+    });
+
+    // Keep the button state accurate if playback is interrupted.
+    backgroundMusic.addEventListener("pause", function () {
+      isMusicPlaying = false;
+      updateMusicButton();
+    });
+
+    backgroundMusic.addEventListener("play", function () {
+      isMusicPlaying = true;
+      updateMusicButton();
+    });
+
+    // ===========================================
+    // EDIT YOUR WEDDING DETAILS HERE
+    // ===========================================
+
+    const WEDDING = {
+
+      groom: "Tirth Gajjar",
+
+      bride: "Ridhhi Gajjar",
+
+      date: "2027-01-24T09:00:00+05:30",
+
+      dateLabel: "24 January 2027",
+
+      timeLabel: "9:00 AM",
+
+      groomParents: "Son of Mr. Saumil & Mrs. Falguni Gajjar",
+
+      brideParents: "Daughter of Mr. Kunal & Mrs. Rina Shah",
+
+      groomPhoto: "images/t3.png",
+
+      bridePhoto: "images/bride.jpg",
+
+      events: [
+        {
+          name: "Mehndi",
+          date: "22 January 2027",
+          time: "04:00 PM",
+          venue: "Home",
+          image: "images/couple-mehendi.png",
+          side: "left"
+        },
+        {
+          name: "Ganesh Sthapan",
+          date: "23 January 2027",
+          time: "09:00 AM",
+          venue: "Home",
+          image: "images/mandap-muhrat.png",
+          side: "right"
+        },
+        {
+          name: "Mameru",
+          date: "23 January 2027",
+          time: "07:00 PM",
+          venue: "Home",
+          image: "images/mandap-muhrat.png",
+          side: "left"
+        },
+        {
+          name: "Grah Shanti",
+          date: "23 January 2027",
+          time: "03:00 PM",
+          venue: "Home",
+          image: "images/grah-shanti.png",
+          side: "right"
+        },
+        {
+          name: "Haldi",
+          date: "23 January 2027",
+          time: "11:00 AM",
+          venue: "Home",
+          image: "images/couple-haldi.png",
+          side: "left"
+        },
+        {
+          name: "Sangeet",
+          date: "23 January 2027",
+          time: "09:00 PM",
+          venue: "Home",
+          image: "images/couple-sangeet.png",
+          side: "right"
+        },
+        {
+          name: "Wedding",
+          date: "24 January 2027",
+          time: "09:00 AM",
+          venue: "Arya Samaj, Gandhinagar",
+          image: "images/couple-wedding.png",
+          side: "left"
+        },
+        {
+          name: "Reception",
+          date: "24 January 2027",
+          time: "07:00 PM",
+          venue: "Rangmanch Sector 22, Gandhinagar",
+          image: "images/couple-reception.png",
+          side: "right"
+        }
+      ]
+
+    };
+
+    // ===========================================
+    // POPULATE WEDDING DETAILS
+    // ===========================================
+
+    const $ = id => document.getElementById(id);
+
+    const groomFirst = WEDDING.groom.split(" ")[0];
+    const brideFirst = WEDDING.bride.split(" ")[0];
+
+    $("heroBrideGroom").textContent = WEDDING.groom;
+    $("heroBrideName").textContent = WEDDING.bride;
+
+    $("heroDate").textContent =
+      `${WEDDING.dateLabel} · ${WEDDING.timeLabel}`;
+
+    $("countdownDate").textContent =
+      WEDDING.dateLabel.toUpperCase();
+
+    $("groomName").textContent = WEDDING.groom;
+    $("brideName").textContent = WEDDING.bride;
+
+    $("groomParents").textContent = WEDDING.groomParents;
+    $("brideParents").textContent = WEDDING.brideParents;
+
+    $("familyGroom").textContent = WEDDING.groom;
+    $("familyBride").textContent = WEDDING.bride;
+
+    $("familyGroomParents").textContent = WEDDING.groomParents;
+    $("familyBrideParents").textContent = WEDDING.brideParents;
+
+    $("groomPhoto").src = WEDDING.groomPhoto;
+    $("bridePhoto").src = WEDDING.bridePhoto;
+
+    $("footerNames").textContent =
+      `${groomFirst} & ${brideFirst}`;
+
+    // ===========================================
+    // CREATE WEDDING FUNCTION TIMELINE
+    // ===========================================
+
+    const eventGrid = $("eventGrid");
+
+    eventGrid.innerHTML = WEDDING.events.map(event => `
+
+      <article class="timeline-item ${event.side}-image">
+
+        <div class="timeline-visual">
+          <img
+            src="${event.image}"
+            alt="${event.name} wedding illustration"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="timeline-marker"></div>
+
+        <div class="timeline-info">
+
+          <h3>${event.name}</h3>
+
+          <div class="event-detail">
+            <span class="detail-icon">◷</span>
+            <span>${event.date}</span>
+          </div>
+
+          <div class="event-detail">
+            <span class="detail-icon">◷</span>
+            <span>${event.time}</span>
+          </div>
+
+          <div class="event-detail">
+            <span class="detail-icon">⌖</span>
+            <span>${event.venue}</span>
+          </div>
+
+        </div>
+
+      </article>
+
+    `).join("");
+
+    // ===========================================
+    // SCROLL REVEAL ANIMATION
+    // ===========================================
+
+    const eventObserver = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          eventObserver.unobserve(entry.target);
+        }
+
+      });
+
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll(".timeline-item").forEach(item => {
+      eventObserver.observe(item);
+    });
+
+    // ===========================================
+    // ANIMATED GOLDEN TIMELINE PROGRESS
+    // ===========================================
+
+    const timeline = document.querySelector(".event-timeline");
+
+    function updateTimelineProgress() {
+
+      const rect = timeline.getBoundingClientRect();
+
+      const timelineTop = window.scrollY + rect.top;
+      const timelineHeight = timeline.offsetHeight;
+
+      if (timelineHeight <= 0) return;
+
+      const viewportPosition = window.scrollY + window.innerHeight * 0.65;
+
+      const progress = Math.max(
+        0,
+        Math.min(
+          100,
+          ((viewportPosition - timelineTop) / timelineHeight) * 100
+        )
+      );
+
+      timeline.style.setProperty(
+        "--timeline-progress",
+        progress + "%"
+      );
+
+    }
+
+    window.addEventListener("scroll", updateTimelineProgress, {
+      passive: true
+    });
+
+    window.addEventListener("resize", updateTimelineProgress);
+
+    updateTimelineProgress();
+
+    // ===========================================
+    // COUNTDOWN TIMER
+    // ===========================================
+
+    function updateCountdown() {
+
+      const target = new Date(WEDDING.date).getTime();
+
+      const distance = Math.max(0, target - Date.now());
+
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor(distance / 3600000) % 24;
+      const minutes = Math.floor(distance / 60000) % 60;
+      const seconds = Math.floor(distance / 1000) % 60;
+
+      $("days").textContent = String(days).padStart(2, "0");
+      $("hours").textContent = String(hours).padStart(2, "0");
+      $("minutes").textContent = String(minutes).padStart(2, "0");
+      $("seconds").textContent = String(seconds).padStart(2, "0");
+
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+  </script>
+
+</body>
+</html>
