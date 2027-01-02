@@ -81,6 +81,7 @@
       letter-spacing: .25em;
       text-transform: uppercase;
       margin-bottom: 10px;
+      font-weight: 800;
     }
 
     h2 {
@@ -94,6 +95,7 @@
       margin: 0 auto;
       color: var(--muted);
       font: italic 19px/1.6 var(--serif);
+      font-weight: 800;
     }
 
     .divider {
@@ -368,6 +370,7 @@
       letter-spacing: .25em;
       text-transform: uppercase;
       margin: 22px 0 4px;
+      font-weight: 800;
     }
 
     .person h3 {
@@ -381,6 +384,7 @@
       max-width: 320px;
       color: var(--muted);
       font: italic 17px var(--serif);
+      font-weight: 800;
     }
 
     /* =================================
@@ -475,86 +479,86 @@
     ================================= */
 
     .events {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
 
-  background:
-    radial-gradient(circle at 10% 15%, #fffaf6, transparent 30%),
-    #fcf5f3;
+      background:
+        radial-gradient(circle at 10% 15%, #fffaf6, transparent 30%),
+        #fcf5f3;
 
-  padding: 100px 20px 120px;
-}
+      padding: 100px 20px 120px;
+    }
 
-/* Keep wedding content above the animation */
-.events .container {
-  position: relative;
-  z-index: 2;
-}
+    /* Keep wedding content above the animation */
+    .events .container {
+      position: relative;
+      z-index: 2;
+    }
 
-/* Floating flower petals */
-.events::before {
-  content: "";
-  position: absolute;
-  inset: -420px 0 0;
-  z-index: 0;
-  pointer-events: none;
+    /* Floating flower petals */
+    .events::before {
+      content: "";
+      position: absolute;
+      inset: -420px 0 0;
+      z-index: 0;
+      pointer-events: none;
 
-  background-image:
-    radial-gradient(ellipse 5px 10px at 10% 15%, rgba(196, 151, 76, .65) 0 65%, transparent 75%),
-    radial-gradient(ellipse 4px 9px at 35% 45%, rgba(226, 180, 177, .65) 0 65%, transparent 75%),
-    radial-gradient(ellipse 5px 10px at 65% 25%, rgba(196, 151, 76, .55) 0 65%, transparent 75%),
-    radial-gradient(ellipse 4px 8px at 85% 65%, rgba(226, 180, 177, .65) 0 65%, transparent 75%),
-    radial-gradient(ellipse 5px 9px at 50% 85%, rgba(196, 151, 76, .5) 0 65%, transparent 75%);
+      background-image:
+        radial-gradient(ellipse 5px 10px at 10% 15%, rgba(196, 151, 76, .65) 0 65%, transparent 75%),
+        radial-gradient(ellipse 4px 9px at 35% 45%, rgba(226, 180, 177, .65) 0 65%, transparent 75%),
+        radial-gradient(ellipse 5px 10px at 65% 25%, rgba(196, 151, 76, .55) 0 65%, transparent 75%),
+        radial-gradient(ellipse 4px 8px at 85% 65%, rgba(226, 180, 177, .65) 0 65%, transparent 75%),
+        radial-gradient(ellipse 5px 9px at 50% 85%, rgba(196, 151, 76, .5) 0 65%, transparent 75%);
 
-  background-size: 100% 420px;
-  background-repeat: repeat-y;
+      background-size: 100% 420px;
+      background-repeat: repeat-y;
 
-  opacity: .65;
-  animation: weddingPetalsFall 22s linear infinite;
-}
+      opacity: .65;
+      animation: weddingPetalsFall 22s linear infinite;
+    }
 
-/* Small glowing golden particles */
-.events::after {
-  content: "";
-  position: absolute;
-  inset: -260px 0 0;
-  z-index: 0;
-  pointer-events: none;
+    /* Small glowing golden particles */
+    .events::after {
+      content: "";
+      position: absolute;
+      inset: -260px 0 0;
+      z-index: 0;
+      pointer-events: none;
 
-  background-image:
-    radial-gradient(circle, rgba(205, 164, 91, .8) 1px, transparent 2px),
-    radial-gradient(circle, rgba(255, 255, 255, .9) 1.5px, transparent 3px),
-    radial-gradient(circle, rgba(226, 180, 177, .7) 1px, transparent 2px);
+      background-image:
+        radial-gradient(circle, rgba(205, 164, 91, .8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, .9) 1.5px, transparent 3px),
+        radial-gradient(circle, rgba(226, 180, 177, .7) 1px, transparent 2px);
 
-  background-size: 130px 180px, 190px 230px, 230px 200px;
-  background-repeat: repeat;
+      background-size: 130px 180px, 190px 230px, 230px 200px;
+      background-repeat: repeat;
 
-  opacity: .65;
-  animation: weddingSparkles 18s linear infinite;
-}
+      opacity: .65;
+      animation: weddingSparkles 18s linear infinite;
+    }
 
-/* Petals gently falling */
-@keyframes weddingPetalsFall {
-  from {
-    background-position: 0 0;
-  }
+    /* Petals gently falling */
+    @keyframes weddingPetalsFall {
+      from {
+        background-position: 0 0;
+      }
 
-  to {
-    background-position: 35px 420px;
-  }
-}
+      to {
+        background-position: 35px 420px;
+      }
+    }
 
-/* Sparkles slowly drifting */
-@keyframes weddingSparkles {
-  from {
-    background-position: 0 0, 50px 0, 100px 0;
-  }
+    /* Sparkles slowly drifting */
+    @keyframes weddingSparkles {
+      from {
+        background-position: 0 0, 50px 0, 100px 0;
+      }
 
-  to {
-    background-position: 45px 260px, -40px 300px, 60px 220px;
-  }
-}
+      to {
+        background-position: 45px 260px, -40px 300px, 60px 220px;
+      }
+    }
 
     .events .container {
       max-width: 1000px;
@@ -631,6 +635,7 @@
     .left-image .timeline-visual {
       justify-content: right;
     }
+
     .right-image .timeline-visual {
       justify-content: left;
     }
@@ -729,6 +734,7 @@
       font-size: 14px;
       margin: 10px 0;
       letter-spacing: .02em;
+      font-weight: 800;
     }
 
     .event-detail .detail-icon {
@@ -819,6 +825,7 @@
     .family p {
       margin: 0;
       color: var(--muted);
+      font-weight: 800;
     }
 
     /* =================================
@@ -875,6 +882,123 @@
 
     .music-toggle.show {
       display: flex;
+    }
+
+    /* ================================
+   WEDDING LOCATIONS SECTION
+================================ */
+
+    .locations-section {
+      padding: 80px 20px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg,
+          #f8f0e5,
+          #fffaf3,
+          #f3e5d5);
+    }
+
+    .locations-section .section-kicker {
+      color: #a47b45;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .locations-section h2 {
+      color: #60452f;
+      margin-bottom: 12px;
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 900px;
+      margin: 45px auto 0;
+    }
+
+    .location-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 38px 25px;
+      min-height: 220px;
+      text-decoration: none;
+      color: #60452f;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(174, 135, 78, 0.45);
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(90, 65, 40, 0.08);
+      transition: all 0.35s ease;
+    }
+
+    .location-card:hover {
+      transform: translateY(-7px);
+      background: #fffdf9;
+      border-color: #b28a50;
+      box-shadow: 0 14px 30px rgba(90, 65, 40, 0.15);
+    }
+
+    .location-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 18px;
+      color: #ad854c;
+    }
+
+    .location-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .location-card p {
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #92734f;
+      margin: 0 0 20px;
+      font-weight: 800;
+    }
+
+    .location-link-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #9a713d;
+    }
+
+    .location-link-text svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 650px) {
+      .locations-section {
+        padding: 60px 18px;
+      }
+
+      .locations-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 30px;
+      }
+
+      .location-card {
+        min-height: 190px;
+        padding: 30px 20px;
+      }
     }
 
     /* =================================
@@ -995,8 +1119,16 @@
       .event-detail,
       .right-image .event-detail {
         justify-content: flex-start !important;
-        font-size: 11px;
+        /* font-size: 11px; */
         margin: 8px 0;
+      }
+
+      .right-image .event-title {
+        justify-content: flex-start;
+      }
+
+      .right-image .event-divider {
+        margin-left: 15px;
       }
     }
 
@@ -1082,7 +1214,7 @@
 
       <div class="amp">&</div>
 
-      <h1 id="heroBrideName">Ridhhi Gajjar</h1>
+      <h1 id="heroBrideName">Riddhi Gajjar</h1>
 
       <div class="hero-date" id="heroDate">
         24 January 2027 · 9:00 AM
@@ -1142,7 +1274,7 @@
 
         <article class="person">
 
-          <img id="groomPhoto" src="images/t3.png" alt="Groom portrait">
+          <img id="groomPhoto" src="images/t3.jpeg" alt="Groom portrait">
 
           <div class="role">The Groom</div>
 
@@ -1156,11 +1288,11 @@
 
         <article class="person">
 
-          <img id="bridePhoto" src="images/bride.jpg" alt="Bride portrait">
+          <img id="bridePhoto" src="images/riddhi03.jpeg" alt="Bride portrait">
 
           <div class="role">The Bride</div>
 
-          <h3 id="brideName">Ridhhi Gajjar</h3>
+          <h3 id="brideName">Riddhi Gajjar</h3>
 
           <p id="brideParents">
             Daughter of Mr. Rajesh & Mrs. Tejal Gajjar
@@ -1246,22 +1378,22 @@
 
       <div class="gallery-grid">
 
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
+        <img src="images/tirth03.jpeg"
           alt="Wedding moment" loading="lazy">
 
-        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85"
+        <img src="images/tirth10.jpeg"
           alt="Couple moment" loading="lazy">
 
-        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85"
+        <img src="images/tirth04.jpeg"
           alt="Wedding celebration" loading="lazy">
 
-        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85"
+        <img src="images/tirth07.jpeg"
           alt="Wedding table" loading="lazy">
 
-        <img src="https://images.unsplash.com/photo-1507504031003-b417219a0bc?auto=format&fit=crop&w=800&q=85"
+        <img src="images/tirth09.jpeg"
           alt="Wedding flowers" loading="lazy">
 
-        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=85"
+        <img src="images/tirth02.jpeg"
           alt="Celebration" loading="lazy">
 
       </div>
@@ -1311,22 +1443,107 @@
       <div class="family-grid">
 
         <div class="family">
-          <h3 id="familyGroom">Tirth Gajjar</h3>
-          <p id="familyGroomParents">
-            Son of Mr. Saumil & Mrs. Falguni Gajjar
-          </p>
+          <h3>Mr. Bhartbhai & Mrs. Pushpaben Gajjar</h3>
+          <p>Saumil B. Gajjar</p>
+          <p>Falguni S. Gajjar</p>
+          <p>Naishil S. Gajjar</p>
         </div>
 
         <div class="family">
-          <h3 id="familyBride">Ridhhi Gajjar</h3>
-          <p id="familyBrideParents">
-            Daughter of Mr. Rajesh & Mrs. Teja Gajjar
-          </p>
+          <h3>Mr. Kiritbhai & Mrs. Daxaben Gajjar</h3>
+          <p>Nishadh K. Gajjar</p>
+          <p>Madhvi N. Gajjar</p>
+          <p>Misha N. Gajjar</p>
+          <p>Kaiyansh N. Gajjar</p>
         </div>
+        
+        
 
       </div>
 
     </div>
+  </section>
+  <!-- WEDDING LOCATIONS SECTION -->
+  <section id="locations" class="locations-section">
+
+    <div class="container center">
+
+      <div class="section-kicker">Join us for the celebrations</div>
+
+      <h2>Find Our Locations</h2>
+
+      <div class="divider">❦ ✦ ❦</div>
+
+      <div class="locations-grid">
+
+        <!-- Wedding Location -->
+        <a href="https://maps.app.goo.gl/njho3UiVPi1gZHK27" target="_blank" rel="noopener noreferrer"
+          class="location-card" aria-label="Open Wedding Location in Google Maps">
+
+          <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+
+          </svg>
+
+          <h3>Wedding Location</h3>
+
+          <p>Celebrate the beginning of our forever</p>
+          <p>Address: Arya Samaj, Near Sarkari Prathimik School, Sector 24, Gandhinagar</p>
+          
+
+          <span class="location-link-text">
+            View on Google Maps
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+
+            </svg>
+          </span>
+
+        </a>
+
+
+        <!-- Reception Location -->
+        <a href="https://maps.app.goo.gl/pTgr3uv3wLsVbD9e7" target="_blank" rel="noopener noreferrer"
+          class="location-card" aria-label="Open Reception Location in Google Maps">
+
+          <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+
+          </svg>
+
+          <h3>Reception Location</h3>
+
+          <p>Join us for an evening of joy and celebration</p>
+          <p>Address: Sector 22 Rang Manch, Gandhinagar</p>
+
+          <span class="location-link-text">
+            View on Google Maps
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+
+            </svg>
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
   </section>
 
   <!-- =================================
@@ -1336,7 +1553,7 @@
   <footer>
 
     <div class="names" id="footerNames">
-      Tirth & Ridhhi
+      Tirth & Riddhi
     </div>
 
     <div class="ornament">✦ ❦ ✦</div>
@@ -1353,7 +1570,7 @@
   ================================= -->
 
   <audio id="backgroundMusic" loop preload="auto">
-    <source src="images/Wedding_Mashup_Instrumental.mp3" type="audio/mpeg">
+    <source src="images/Jashn-E-Bahaaraa.mp3" type="audio/mpeg">
   </audio>
 
   <button id="musicToggle" class="music-toggle" type="button" aria-label="Mute music" aria-pressed="true">
@@ -1551,7 +1768,7 @@
 
       groom: "Tirth Gajjar",
 
-      bride: "Ridhhi Gajjar",
+      bride: "Riddhi Gajjar",
 
       date: "2027-01-24T09:00:00+05:30",
 
@@ -1563,9 +1780,9 @@
 
       brideParents: "Daughter of Mr. Rajesh & Mrs. Tejal Gajjar",
 
-      groomPhoto: "images/t3.png",
+      groomPhoto: "images/t3.jpeg",
 
-      bridePhoto: "images/bride.jpg",
+      bridePhoto: "images/riddhi03.jpeg",
 
       events: [
         {
@@ -1587,9 +1804,9 @@
         {
           name: "Mameru",
           date: "23 January 2027",
-          time: "07:00 PM",
+          time: "10:00 AM",
           venue: "Home",
-          image: "images/mandap-muhrat.png",
+          image: "images/mameru.png",
           side: "left"
         },
         {
@@ -1603,7 +1820,7 @@
         {
           name: "Haldi",
           date: "23 January 2027",
-          time: "11:00 AM",
+          time: "09:00 PM",
           venue: "Home",
           image: "images/couple-haldi.png",
           side: "left"
@@ -1620,15 +1837,15 @@
           name: "Wedding",
           date: "24 January 2027",
           time: "09:00 AM",
-          venue: "Arya Samaj, Gandhinagar",
+          venue: "<a href='https://maps.app.goo.gl/njho3UiVPi1gZHK27'>Arya Samaj, Sector 24, Gandhinagar</a>",
           image: "images/couple-wedding.png",
           side: "left"
         },
         {
           name: "Reception",
           date: "24 January 2027",
-          time: "07:00 PM",
-          venue: "Rangmanch Sector 22, Gandhinagar",
+          time: "06:00 PM",
+          venue: "<a href='https://maps.app.goo.gl/pTgr3uv3wLsVbD9e7'>Sector 22 Rang Manch, Gandhinagar</a>",
           image: "images/couple-reception.png",
           side: "right"
         }
@@ -1660,11 +1877,11 @@
     $("groomParents").textContent = WEDDING.groomParents;
     $("brideParents").textContent = WEDDING.brideParents;
 
-    $("familyGroom").textContent = WEDDING.groom;
-    $("familyBride").textContent = WEDDING.bride;
+    //$("familyGroom").textContent = WEDDING.groom;
+    //$("familyBride").textContent = WEDDING.bride;
 
-    $("familyGroomParents").textContent = WEDDING.groomParents;
-    $("familyBrideParents").textContent = WEDDING.brideParents;
+    // $("familyGroomParents").textContent = WEDDING.groomParents;
+    // $("familyBrideParents").textContent = WEDDING.brideParents;
 
     $("groomPhoto").src = WEDDING.groomPhoto;
     $("bridePhoto").src = WEDDING.bridePhoto;
